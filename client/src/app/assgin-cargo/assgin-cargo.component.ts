@@ -61,7 +61,11 @@ export class AssginCargoComponent implements OnInit{
         }
       );
     }
-
+    openDeliveryStatus(value:any){
+          this.statusModel.cargoId=value.id;
+          this.statusModel.status=value.status;
+      }
+    
   getAssginCargo(){
     this.cargList=[];
     this.httpService.getAssignOrders(this.driverId).subscribe(

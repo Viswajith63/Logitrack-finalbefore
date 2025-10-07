@@ -7,8 +7,8 @@ import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-addcargo',
-  templateUrl: './addcargo.component.html'
-
+  templateUrl: './addcargo.component.html',
+  styleUrls: ['./addcargo.component.scss']
 })
 export class AddcargoComponent implements OnInit {
   itemForm: FormGroup;
