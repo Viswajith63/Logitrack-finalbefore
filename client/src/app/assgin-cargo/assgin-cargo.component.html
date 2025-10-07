@@ -1,4 +1,4 @@
- <div class="d-flex justify-content-center text-white mt-4">
+ <!-- <div class="d-flex justify-content-center text-white mt-4">
   <h2 class="mb-0">Manage Cargo</h2>
 </div>
 <div class="d-flex justify-content-between mt-3 text-white">
@@ -24,7 +24,7 @@
           </tr>
         </thead>
         <tbody>
-          <!-- show cargo information here  -->
+       
           <tr *ngFor="let cargo of cargList">
             <td class="text-center">{{cargo.id}}</td>
             <td>{{cargo.content}}</td>
@@ -45,9 +45,9 @@
       </table>
     </div>
   </div>
-</div>
+</div> -->
 
-
+<!-- 
 
 <div class="modal fade" id="driverModal" tabindex="-1" aria-labelledby="driverModalLabel" aria-hidden="true">
   <div class="modal-dialog">
@@ -57,13 +57,10 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <!-- //complete this -->
+        
         <select [(ngModel)]="statusModel.newStatus" class="form-control" name="" id="">
           <option value="null">Choose Status</option>
-          <!-- <div *ngIf="statusModel.status == 'Order In-transit'">
-             <option value="Order In-transit" [disabled] = true>Order In-transit</option>
-            </div> -->
-
+          
           <option *ngIf="statusModel.status != 'Order In-transit'" value="Order In-transit">Order In-transit</option>
           <option value="Order Delivered">Order Delivered</option>
         </select>
@@ -81,4 +78,92 @@
       </div>
     </div>
   </div>
+</div>  -->
+
+
+
+
+
+
+
+
+<div class="d-flex justify-content-between align-items-center page-header mb-4">
+  <h2 class="mb-0">Manage Cargo</h2>
+  <button class="btn btn-outline-danger btn-ripple" (click)="logout()">Logout</button>
 </div>
+
+
+<div class="row g-4">
+ 
+  <div class="col-12 col-sm-6 col-lg-4" *ngFor="let cargo of cargList">
+    <div class="card cargo-card h-100">
+     
+      <div class="shine"></div>
+
+      <div class="card-body">
+        
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5 class="card-title mb-0">A.W.B #{{ cargo.id }}</h5>
+          <span class="badge status-badge"
+                [ngClass]="{
+                  'status-pending': cargo.status === 'Order Pending',
+                  'status-assigned': cargo.status === 'Order Assigned',
+                  'status-transit': cargo.status === 'Order In-transit',
+                  'status-delivered': cargo.status === 'Order Delivered'
+                }">
+            {{ cargo.status }}
+          </span>
+        </div>
+
+       
+        <ul class="list-unstyled mb-3">
+          <li class="mb-1"><span class="label">Content:</span> <span class="value">{{ cargo.content }}</span></li>
+          <li><span class="label">Size:</span> <span class="value">{{ cargo.size }}</span></li>
+        </ul>
+
+      
+        <button class="btn btn-primary w-100 btn-ripple"
+                data-bs-toggle="modal"
+                data-bs-target="#driverModal"
+                (click)="addStatus(cargo)"
+                [disabled]="cargo.status === 'Order Delivered'">
+          Update Status
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade glossy-modal" id="driverModal" tabindex="-1" aria-labelledby="driverModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-surface">
+      <div class="modal-header">
+        <h5 class="modal-title" id="driverModalLabel">Update Status</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="form-label">New Status</label>
+        <select [(ngModel)]="statusModel.newStatus" class="form-control">
+          <option value="">Choose Status</option>
+          <option *ngIf="statusModel.status !== 'Order In-transit'" value="Order In-transit">Order In-transit</option>
+          <option value="Order Delivered">Order Delivered</option>
+        </select>
+
+        <div *ngIf="showMessage" class="alert alert-success mt-3">{{ responseMessage }}</div>
+        <div *ngIf="showError" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger btn-ripple" data-bs-dismiss="modal">Close</button>
+        
+        <button type="button"
+                class="btn btn-outline-success btn-ripple"
+                (click)="assignDriver()"
+                [disabled]="!statusModel?.newStatus">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
